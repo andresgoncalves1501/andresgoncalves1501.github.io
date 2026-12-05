@@ -4,7 +4,7 @@ export const person = {
   firstName: "André",
   lastName: "Gonçalves",
   location: "Porto, Portugal",
-  roles: ["Frontend Developer", "Fullstack Developer"],
+  role: "Fullstack Developer",
 };
 
 export const links = {
