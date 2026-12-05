@@ -127,6 +127,22 @@ const hasContent = (item: (typeof timeline)[number]) =>
       });
     });
 
+  const line = timeline?.querySelector<HTMLElement>(".tl-line");
+  const markers = timeline?.querySelectorAll<HTMLElement>(".tl-marker .hex");
+
+  if (timeline && line && markers?.length && "ResizeObserver" in window) {
+    const fitLine = () => {
+      const box = timeline.getBoundingClientRect();
+      const first = markers[0].getBoundingClientRect();
+      const last = markers[markers.length - 1].getBoundingClientRect();
+
+      line.style.top = `${first.top + first.height / 2 - box.top}px`;
+      line.style.bottom = `${box.bottom - (last.top + last.height / 2)}px`;
+    };
+
+    new ResizeObserver(fitLine).observe(timeline);
+  }
+
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!timeline || reduced || !("IntersectionObserver" in window)) {
