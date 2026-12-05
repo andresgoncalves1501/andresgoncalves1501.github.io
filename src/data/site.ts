@@ -161,9 +161,6 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
-// Contact form delivery (Web3Forms). The access key is public by design: it
-// only lets the form send to the inbox it was created for, and keeps the
-// address itself out of the page. Set PUBLIC_WEB3FORMS_KEY at build time.
 export const contactForm = {
   endpoint: "https://api.web3forms.com/submit",
   accessKey: import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "",
