@@ -1,0 +1,147 @@
+---
+import BookOpen from "@lucide/astro/icons/book-open";
+import Briefcase from "@lucide/astro/icons/briefcase";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+import { timeline } from "../data/site";
+import Bullets from "./Bullets.astro";
+import Hexagon from "./Hexagon.astro";
+import SectionTitle from "./SectionTitle.astro";
+import TimelineHeading from "./TimelineHeading.astro";
+
+const STAGGER = 150;
+const hasContent = (item: (typeof timeline)[number]) =>
+  Boolean(item.bullets?.length || item.groups?.length);
+---
+
+<section id="experience" class="py-12" aria-labelledby="experience-title">
+  <SectionTitle id="experience-title">Experience &amp; Education</SectionTitle>
+
+  <div
+    class="relative"
+    data-timeline
+    style={`--line-duration: ${timeline.length * STAGGER}ms`}
+  >
+    <span
+      class="tl-line absolute top-6 bottom-6 left-5 w-px bg-border"
+      aria-hidden="true"></span>
+
+    <ol class="relative flex flex-col gap-6">
+      {
+        timeline.map((item, index) => {
+          const id = `tl-${index}`;
+          const expandable = hasContent(item);
+          const Icon = item.kind === "work" ? Briefcase : BookOpen;
+          return (
+            <li
+              class="grid grid-cols-[2.5rem_1fr] items-start gap-6 sm:gap-10"
+              style={`--delay: ${index * STAGGER}ms`}
+            >
+              <span class="tl-marker mt-3 block">
+                <Hexagon>
+                  <Icon size={16} aria-hidden="true" />
+                </Hexagon>
+                <span class="sr-only">
+                  {item.kind === "work" ? "Work" : "Education"}
+                </span>
+              </span>
+
+              <article class="tl-card rounded-md border border-border hover:border-primary">
+                <h3>
+                  {expandable ? (
+                    <button
+                      type="button"
+                      class="flex w-full cursor-pointer items-start justify-between gap-4 p-5 text-left"
+                      aria-expanded={item.open ? "true" : "false"}
+                      aria-controls={`${id}-panel`}
+                      data-tl-toggle
+                    >
+                      <TimelineHeading item={item} />
+                      <ChevronDown
+                        size={18}
+                        class="tl-chevron mt-0.5 shrink-0 text-muted-foreground transition-transform duration-300"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ) : (
+                    <span class="block p-5">
+                      <TimelineHeading item={item} />
+                    </span>
+                  )}
+                </h3>
+
+                {expandable && (
+                  <div
+                    id={`${id}-panel`}
+                    class:list={["tl-panel", { "is-open": item.open }]}
+                  >
+                    <div>
+                      <div class="mx-5 border-t border-border pt-4 pb-5 text-sm leading-6">
+                        {item.bullets && <Bullets items={item.bullets} />}
+                        {item.groups?.map((group) => (
+                          <div class="mt-4">
+                            <h4 class="mb-2 pl-5 label-caps text-muted-foreground">
+                              {group.title}
+                            </h4>
+                            <Bullets items={group.bullets} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </article>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  [aria-expanded="true"] :global(.tl-chevron) {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script>
+  const timeline = document.querySelector<HTMLElement>("[data-timeline]");
+
+  // Collapse/expand. Panels start open in the HTML so the content works without JS.
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-tl-toggle]")
+    .forEach((button) => {
+      const panel = document.getElementById(
+        button.getAttribute("aria-controls") ?? "",
+      );
+      if (!panel) return;
+      const sync = () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        panel.classList.toggle("is-open", open);
+        panel.inert = !open;
+      };
+      sync();
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!open));
+        sync();
+      });
+    });
+
+  // Entrance: line draws, markers pop, cards slide in.
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!timeline || reduced || !("IntersectionObserver" in window)) {
+    timeline?.classList.add("is-visible");
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          timeline.classList.add("is-visible");
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(timeline);
+  }
+</script>

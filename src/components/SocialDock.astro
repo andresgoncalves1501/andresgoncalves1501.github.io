@@ -1,0 +1,73 @@
+---
+import FileText from "@lucide/astro/icons/file-text";
+import { links } from "../data/site";
+import Hexagon from "./Hexagon.astro";
+import GitHub from "./icons/GitHub.astro";
+import LinkedIn from "./icons/LinkedIn.astro";
+
+const items = [
+  { label: "GitHub", href: links.github, icon: GitHub, external: true },
+  { label: "LinkedIn", href: links.linkedin, icon: LinkedIn, external: true },
+  {
+    label: "CV",
+    href: links.cv,
+    icon: FileText,
+    download: "André Gonçalves CV.pdf",
+  },
+];
+---
+
+<aside
+  aria-label="Social links"
+  class="dock group/dock fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 rounded-md border border-transparent p-0 transition-all duration-500 sm:right-6 sm:bottom-6"
+>
+  {
+    items.map((item) => (
+      <a
+        href={item.href}
+        class="group flex items-center"
+        aria-label={
+          item.external
+            ? `${item.label} (opens in a new tab)`
+            : `Download ${item.label} (PDF)`
+        }
+        {...(item.external
+          ? { target: "_blank", rel: "noreferrer" }
+          : { download: item.download })}
+      >
+        <span
+          class="dock-label overflow-hidden label-caps whitespace-nowrap text-muted-foreground transition-all duration-500 group-hover:text-accent-strong group-focus-visible:text-accent-strong"
+          aria-hidden="true"
+        >
+          {item.label}
+        </span>
+        <Hexagon size="2.75rem" groupFill>
+          <item.icon size={17} aria-hidden="true" />
+        </Hexagon>
+      </a>
+    ))
+  }
+</aside>
+
+<style>
+  /* Icons only by default; hovering (or tabbing into) the dock frames it and reveals the labels. */
+  .dock-label {
+    max-width: 0;
+    opacity: 0;
+    margin-right: 0;
+  }
+  .dock:hover,
+  .dock:focus-within {
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-color: var(--border);
+    background: color-mix(in oklab, var(--background) 90%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .dock:hover .dock-label,
+  .dock:focus-within .dock-label {
+    max-width: 8rem;
+    opacity: 1;
+    margin-right: 0.75rem;
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+import { profile } from "../data/site";
+import SectionTitle from "./SectionTitle.astro";
+---
+
+<section id="about" class="py-12" aria-labelledby="about-title">
+  <SectionTitle id="about-title">Profile</SectionTitle>
+  <p class="max-w-[72ch] text-[0.95rem] leading-7">{profile}</p>
+</section>

@@ -1,0 +1,38 @@
+---
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Profile from "../components/Profile.astro";
+import Skills from "../components/Skills.astro";
+import SocialDock from "../components/SocialDock.astro";
+import Layout from "../layouts/Layout.astro";
+
+const year = new Date().getFullYear();
+---
+
+<Layout
+  title="André Gonçalves — Frontend / Fullstack Developer"
+  description="André Gonçalves, frontend and fullstack developer in Porto, Portugal. React, TypeScript, Node.js."
+>
+  <a
+    href="#main"
+    class="sr-only z-50 bg-background px-3 py-2 label-caps focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+  >
+    Skip to content
+  </a>
+  <Header />
+  <main id="main" class="mx-auto max-w-250 px-5">
+    <Hero />
+    <Profile />
+    <Skills />
+    <Experience />
+    <Contact />
+  </main>
+  <footer class="mx-auto max-w-250 px-5">
+    <p class="border-t border-border py-8 text-xs text-muted-foreground">
+      © {year} André Gonçalves
+    </p>
+  </footer>
+  <SocialDock />
+</Layout>

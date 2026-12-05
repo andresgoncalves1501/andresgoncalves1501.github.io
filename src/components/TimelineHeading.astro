@@ -1,0 +1,29 @@
+---
+import type { TimelineItem } from "../data/site";
+
+// Phrasing content only: this renders inside an <h3> (and often a <button>).
+interface Props {
+  item: TimelineItem;
+}
+const { item } = Astro.props;
+---
+
+<span class="block min-w-0">
+  <span class="block label-caps text-muted-foreground">{item.dates}</span>
+  <span class="mt-2 block font-normal">
+    <span class="text-lg text-accent-strong">{item.org}</span>
+    <span class="text-accent-strong" aria-hidden="true">
+      {" "}
+      ·{" "}
+    </span>
+    <span class="sr-only">, </span>
+    <span
+      class="text-xs font-medium tracking-[0.12em] text-accent-strong uppercase"
+    >
+      {item.role}
+    </span>
+  </span>
+  <span class="mt-2 block label-caps text-muted-foreground">
+    {item.location}
+  </span>
+</span>

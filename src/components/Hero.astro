@@ -1,0 +1,73 @@
+---
+import { person } from "../data/site";
+---
+
+<section id="top" class="relative pt-24 pb-20" aria-labelledby="hero-name">
+  <p class="absolute top-8 right-0 label-caps text-muted-foreground">
+    {person.location}
+  </p>
+
+  <p class="mb-3 text-sm text-muted-foreground">Hi, I'm</p>
+  <h1
+    id="hero-name"
+    class="text-[clamp(3rem,13vw,7.5rem)] leading-[0.95] font-normal tracking-tighter"
+  >
+    <span class="block">{person.firstName}</span>
+    <span class="block">{person.lastName}</span>
+  </h1>
+
+  <p
+    class="mt-6 min-h-6 text-sm font-medium tracking-[0.2em] text-accent-strong uppercase"
+  >
+    <span class="sr-only">{person.roles.join(" and ")}</span>
+    <!-- set:text keeps formatter whitespace out of the typed text; the caret is its ::after. -->
+    <span
+      aria-hidden="true"
+      class="caret-after"
+      data-typed-role
+      data-roles={JSON.stringify(person.roles)}
+      set:text={person.roles[0]}
+    />
+  </p>
+</section>
+
+<script>
+  const el = document.querySelector<HTMLElement>("[data-typed-role]");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (el && !reduced) {
+    const roles: string[] = JSON.parse(el.dataset.roles ?? "[]");
+    const TYPE = 70;
+    const DELETE = 35;
+    const HOLD = 2200;
+    const GAP = 300;
+
+    let role = 0;
+    let chars = roles[0].length;
+    let deleting = true;
+
+    const tick = () => {
+      const text = roles[role];
+      if (deleting) {
+        chars -= 1;
+        el.textContent = text.slice(0, chars);
+        if (chars === 0) {
+          deleting = false;
+          role = (role + 1) % roles.length;
+          return setTimeout(tick, GAP);
+        }
+        return setTimeout(tick, DELETE);
+      }
+      const next = roles[role];
+      chars += 1;
+      el.textContent = next.slice(0, chars);
+      if (chars === next.length) {
+        deleting = true;
+        return setTimeout(tick, HOLD);
+      }
+      return setTimeout(tick, TYPE);
+    };
+
+    setTimeout(tick, HOLD);
+  }
+</script>

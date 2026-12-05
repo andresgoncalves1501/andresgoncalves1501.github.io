@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f4f4;
+  --foreground: #0a0a0a;
+  --muted: #e8e8e8;
+  --muted-foreground: #6e6e6e;
+  --border: #bdbdbd;
+  --input: #bdbdbd;
+  --primary: #3e8063;
+  --accent-strong: #2b654d;
+  --primary-foreground: #f4f4f4;
+  --popover: #fafafa;
+  --ring: var(--accent-strong);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121212;
+  --foreground: #f4f4f4;
+  --muted: #222222;
+  --muted-foreground: #8a8a8a;
+  --border: #3a3a3a;
+  --input: #3a3a3a;
+  --primary: #5ea988;
+  --accent-strong: #5ea988;
+  --primary-foreground: #121212;
+  --popover: #1b1b1b;
+}
+
+@theme inline {
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans: var(--font-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-popover: var(--popover);
+  --color-ring: var(--ring);
+}
+
+@utility label-caps {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background font-mono text-foreground antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Hexagon ---------- */
+.hex {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--hex-size, 2.5rem);
+  aspect-ratio: 41.5692 / 48;
+  color: var(--primary);
+}
+.hex > svg.hex-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hex-shape path {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  transition: fill 200ms ease-out;
+}
+.hex > :not(.hex-shape) {
+  position: relative;
+  transition: color 200ms ease-out;
+}
+.hex-fill .hex-shape path,
+.group:hover .hex-group-fill .hex-shape path,
+.group:focus-visible .hex-group-fill .hex-shape path {
+  fill: var(--primary);
+}
+.hex-fill,
+.group:hover .hex-group-fill,
+.group:focus-visible .hex-group-fill {
+  color: var(--primary-foreground);
+}
+
+/* ---------- Blinking caret ---------- */
+.caret,
+.caret-after::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: var(--primary);
+  animation: caret-blink 1s step-end infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Timeline entrance (only once JS has armed it) ---------- */
+.js [data-timeline]:not(.is-visible) .tl-line {
+  transform: scaleY(0);
+}
+.js [data-timeline]:not(.is-visible) .tl-marker {
+  transform: scale(0);
+  opacity: 0;
+}
+.js [data-timeline]:not(.is-visible) .tl-card {
+  transform: translateX(24px);
+  opacity: 0;
+}
+.js [data-timeline] .tl-line {
+  transform-origin: top;
+  transition: transform var(--line-duration, 1s) ease-out;
+}
+.js [data-timeline] .tl-marker {
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay, 0ms),
+    opacity 0.35s ease-out var(--delay, 0ms);
+}
+.js [data-timeline] .tl-card {
+  transition:
+    transform 0.5s ease-out calc(var(--delay, 0ms) + 120ms),
+    opacity 0.5s ease-out calc(var(--delay, 0ms) + 120ms),
+    border-color 200ms ease-out;
+}
+
+/* ---------- Collapsible card body ---------- */
+/* Without JS every panel stays open, so no content is ever unreachable. */
+.tl-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 300ms ease-out;
+}
+.tl-panel > * {
+  overflow: hidden;
+  min-height: 0;
+}
+.js .tl-panel:not(.is-open) {
+  grid-template-rows: 0fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

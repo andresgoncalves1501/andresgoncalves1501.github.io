@@ -1,0 +1,122 @@
+---
+import Send from "@lucide/astro/icons/send";
+import { contactForm, links } from "../data/site";
+import SectionTitle from "./SectionTitle.astro";
+
+const fieldClass =
+  "mt-2 block w-full rounded-sm border border-input bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary";
+const labelClass = "label-caps text-muted-foreground";
+---
+
+<section id="contact" class="py-12" aria-labelledby="contact-title">
+  <SectionTitle id="contact-title">Contact</SectionTitle>
+
+  <p class="text-lg">Want to work together or just say hi?</p>
+  <p class="mt-2 text-sm text-muted-foreground">
+    Send a message and I'll get back to you by email.
+  </p>
+
+  <form
+    class="mt-8 grid gap-5 sm:grid-cols-2"
+    method="POST"
+    action={contactForm.endpoint}
+    data-contact-form
+  >
+    <input type="hidden" name="access_key" value={contactForm.accessKey} />
+    <input
+      type="hidden"
+      name="from_name"
+      value="andresgoncalves1501.github.io"
+    />
+    <!-- Honeypot: real visitors never see or fill this. -->
+    <input
+      type="checkbox"
+      name="botcheck"
+      class="hidden"
+      tabindex="-1"
+      autocomplete="off"
+    />
+
+    <label class={labelClass}>
+      Name
+      <input
+        class={fieldClass}
+        type="text"
+        name="name"
+        autocomplete="name"
+        required
+      />
+    </label>
+    <label class={labelClass}>
+      Email
+      <input
+        class={fieldClass}
+        type="email"
+        name="email"
+        autocomplete="email"
+        required
+      />
+    </label>
+    <label class:list={[labelClass, "sm:col-span-2"]}>
+      Subject
+      <input class={fieldClass} type="text" name="subject" required />
+    </label>
+    <label class:list={[labelClass, "sm:col-span-2"]}>
+      Message
+      <textarea
+        class:list={[fieldClass, "resize-y"]}
+        name="message"
+        rows="5"
+        required></textarea>
+    </label>
+
+    <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <button
+        type="submit"
+        class="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-accent-strong px-5 py-3 label-caps text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+      >
+        <Send size={14} aria-hidden="true" />
+        Send
+      </button>
+      <!-- prettier-ignore -->
+      <p class="text-sm text-accent-strong" role="alert" data-contact-error hidden>
+        — Something went wrong. Please try again, or reach me on <a class="underline" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.
+      </p>
+
+
+    </div>
+  </form>
+
+  <p class="mt-8 text-sm text-accent-strong" role="status" data-contact-status>
+  </p>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const status = document.querySelector<HTMLElement>("[data-contact-status]");
+  const error = document.querySelector<HTMLElement>("[data-contact-error]");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submit = form.querySelector<HTMLButtonElement>("button[type=submit]");
+    if (submit) submit.disabled = true;
+    if (error) error.hidden = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false)
+        throw new Error(result.message);
+
+      form.remove();
+      if (status) status.textContent = "— Thanks! Your message is on its way.";
+    } catch {
+      if (error) error.hidden = false;
+      if (submit) submit.disabled = false;
+    }
+  });
+</script>

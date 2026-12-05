@@ -1,0 +1,77 @@
+---
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+import Hexagon from "./Hexagon.astro";
+
+const nav = [
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header
+  class="sticky top-0 z-40 h-16 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70"
+>
+  <div class="mx-auto flex h-full max-w-250 items-center justify-between px-5">
+    <a href="#top" class="group" aria-label="André Gonçalves, back to top">
+      <Hexagon groupFill>
+        <span class="text-[0.7rem] font-bold tracking-wider" aria-hidden="true">
+          AG
+        </span>
+      </Hexagon>
+    </a>
+
+    <div class="flex items-center gap-6">
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-6">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="label-caps text-muted-foreground transition-colors hover:text-accent-strong"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="group"
+        data-theme-toggle
+        aria-label="Switch to dark theme"
+      >
+        <Hexagon size="2.25rem" groupFill>
+          <Sun size={15} class="hidden dark:block" aria-hidden="true" />
+          <Moon size={15} class="block dark:hidden" aria-hidden="true" />
+        </Hexagon>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+  const root = document.documentElement;
+
+  const syncLabel = () => {
+    const next = root.classList.contains("dark") ? "light" : "dark";
+    toggle?.setAttribute("aria-label", `Switch to ${next} theme`);
+  };
+
+  syncLabel();
+  toggle?.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {}
+    syncLabel();
+  });
+</script>

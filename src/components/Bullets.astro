@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="space-y-1.5">
+  {
+    items.map((text) => (
+      <li class="grid grid-cols-[1.25rem_1fr]">
+        <span class="text-muted-foreground" aria-hidden="true">
+          —
+        </span>
+        <span>{text}</span>
+      </li>
+    ))
+  }
+</ul>
