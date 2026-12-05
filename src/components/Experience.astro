@@ -79,7 +79,7 @@ const hasContent = (item: (typeof timeline)[number]) =>
                     class:list={["tl-panel", { "is-open": item.open }]}
                   >
                     <div>
-                      <div class="mx-5 border-t border-border pt-4 pb-5 text-sm leading-6">
+                      <div class="mx-5 border-t border-border pt-4 pb-5 text-[0.8125rem] leading-6 md:text-sm">
                         {item.bullets && <Bullets items={item.bullets} />}
                         {item.groups?.map((group) => (
                           <div class="mt-4">
