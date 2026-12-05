@@ -1,5 +1,6 @@
 ---
-import Hexagon from "./Hexagon.astro";
+import { person } from "../data/site";
+import StrawHat from "./icons/StrawHat.astro";
 
 const nav = [
   { label: "About", href: "#about" },
@@ -9,15 +10,22 @@ const nav = [
 ---
 
 <header
+  data-header
   class="sticky top-0 z-40 h-16 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70"
 >
   <div class="mx-auto flex h-full max-w-250 items-center justify-between px-5">
-    <a href="#top" class="group" aria-label="André Gonçalves, back to top">
-      <Hexagon groupFill>
-        <span class="text-[0.7rem] font-bold tracking-wider" aria-hidden="true">
-          AG
-        </span>
-      </Hexagon>
+    <a
+      href="#top"
+      class="group flex items-center"
+      aria-label="André Gonçalves, back to top"
+    >
+      <StrawHat class="h-auto w-7" />
+      <span
+        class="header-name overflow-hidden text-sm whitespace-nowrap text-foreground transition-all duration-500"
+        aria-hidden="true"
+      >
+        {person.firstName}
+      </span>
     </a>
     <nav aria-label="Main" class="hidden md:block">
       <ul class="flex items-center gap-6">
@@ -37,3 +45,36 @@ const nav = [
     </nav>
   </div>
 </header>
+
+<style>
+  .header-name {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+
+  [data-header].is-scrolled .header-name {
+    max-width: 8rem;
+    margin-left: 0.75rem;
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const name = document.getElementById("hero-name");
+
+  if (header && name && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const passed =
+          !entry.isIntersecting && entry.boundingClientRect.top < 0;
+
+        header.classList.toggle("is-scrolled", passed);
+      },
+      { rootMargin: "-64px 0px 0px 0px" },
+    );
+
+    observer.observe(name);
+  }
+</script>
