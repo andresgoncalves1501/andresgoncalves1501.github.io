@@ -1,0 +1,86 @@
+---
+import Moon from "@lucide/astro/icons/moon";
+import Sun from "@lucide/astro/icons/sun";
+import Hexagon from "./Hexagon.astro";
+
+interface Props {
+  size?: string;
+  iconSize?: number;
+  labelClass?: string;
+  class?: string;
+}
+
+const {
+  size = "2.75rem",
+  iconSize = 17,
+  labelClass,
+  class: className,
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={["group flex cursor-pointer items-center", className]}
+  data-theme-toggle
+  aria-label="Switch to dark theme"
+>
+  {
+    labelClass && (
+      <span class={labelClass} aria-hidden="true">
+        <span class="dark:hidden">Dark</span>
+        <span class="hidden dark:inline">Light</span>
+      </span>
+    )
+  }
+  <Hexagon size={size} groupFill>
+    <Moon size={iconSize} class="block dark:hidden" aria-hidden="true" />
+    <Sun size={iconSize} class="hidden dark:block" aria-hidden="true" />
+  </Hexagon>
+</button>
+
+<script>
+  const toggles = document.querySelectorAll<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+
+  const syncLabel = () => {
+    const next = root.classList.contains("dark") ? "light" : "dark";
+
+    toggles.forEach((toggle) =>
+      toggle.setAttribute("aria-label", `Switch to ${next} theme`),
+    );
+  };
+
+  const hasStoredTheme = () => {
+    try {
+      return localStorage.getItem("theme") !== null;
+    } catch {
+      return false;
+    }
+  };
+
+  syncLabel();
+
+  toggles.forEach((toggle) =>
+    toggle.addEventListener("click", () => {
+      const dark = root.classList.toggle("dark");
+
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch {}
+
+      syncLabel();
+    }),
+  );
+
+  system.addEventListener("change", (event) => {
+    if (hasStoredTheme()) {
+      return;
+    }
+
+    root.classList.toggle("dark", event.matches);
+    syncLabel();
+  });
+</script>

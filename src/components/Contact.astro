@@ -2,6 +2,7 @@
 import Send from "@lucide/astro/icons/send";
 import { contactForm, links } from "../data/site";
 import SectionTitle from "./SectionTitle.astro";
+import SocialLinks from "./SocialLinks.astro";
 
 const fieldClass =
   "mt-2 block w-full rounded-sm border border-input bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary";
@@ -15,6 +16,14 @@ const errorMessage = `— Something went wrong. Please try again, or reach me on
   <p class="mt-2 text-sm text-muted-foreground">
     Send a message and I'll get back to you by email.
   </p>
+  <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 dock:hidden">
+    <SocialLinks
+      class="gap-3"
+      size="2.25rem"
+      iconSize={15}
+      labelClass="label-caps text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary"
+    />
+  </div>
   <form
     class="mt-8 grid gap-5 sm:grid-cols-2"
     method="POST"

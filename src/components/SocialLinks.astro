@@ -1,0 +1,65 @@
+---
+import FileText from "@lucide/astro/icons/file-text";
+import { links } from "../data/site";
+import Hexagon from "./Hexagon.astro";
+import GitHub from "./icons/GitHub.astro";
+import LinkedIn from "./icons/LinkedIn.astro";
+
+interface Props {
+  labelClass: string;
+  labelFirst?: boolean;
+  size?: string;
+  iconSize?: number;
+  class?: string;
+}
+
+const {
+  labelClass,
+  labelFirst = false,
+  size = "2.75rem",
+  iconSize = 17,
+  class: className,
+} = Astro.props;
+
+const items = [
+  { label: "GitHub", href: links.github, icon: GitHub, external: true },
+  { label: "LinkedIn", href: links.linkedin, icon: LinkedIn, external: true },
+  {
+    label: "CV",
+    href: links.cv,
+    icon: FileText,
+    download: "André Gonçalves CV.pdf",
+  },
+];
+---
+
+{
+  items.map((item) => (
+    <a
+      href={item.href}
+      class:list={["group flex items-center", className]}
+      aria-label={
+        item.external
+          ? `${item.label} (opens in a new tab)`
+          : `Download ${item.label} (PDF)`
+      }
+      {...(item.external
+        ? { target: "_blank", rel: "noreferrer" }
+        : { download: item.download })}
+    >
+      {labelFirst && (
+        <span class={labelClass} aria-hidden="true">
+          {item.label}
+        </span>
+      )}
+      <Hexagon size={size} groupFill>
+        <item.icon size={iconSize} aria-hidden="true" />
+      </Hexagon>
+      {!labelFirst && (
+        <span class={labelClass} aria-hidden="true">
+          {item.label}
+        </span>
+      )}
+    </a>
+  ))
+}

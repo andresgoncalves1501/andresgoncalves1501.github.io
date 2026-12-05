@@ -1,22 +1,6 @@
 ---
-import FileText from "@lucide/astro/icons/file-text";
-import Moon from "@lucide/astro/icons/moon";
-import Sun from "@lucide/astro/icons/sun";
-import { links } from "../data/site";
-import Hexagon from "./Hexagon.astro";
-import GitHub from "./icons/GitHub.astro";
-import LinkedIn from "./icons/LinkedIn.astro";
-
-const items = [
-  { label: "GitHub", href: links.github, icon: GitHub, external: true },
-  { label: "LinkedIn", href: links.linkedin, icon: LinkedIn, external: true },
-  {
-    label: "CV",
-    href: links.cv,
-    icon: FileText,
-    download: "André Gonçalves CV.pdf",
-  },
-];
+import SocialLinks from "./SocialLinks.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const labelClass =
   "dock-label overflow-hidden label-caps whitespace-nowrap text-muted-foreground transition-all duration-500 group-hover:text-primary group-focus-visible:text-primary";
@@ -24,105 +8,28 @@ const labelClass =
 
 <aside
   aria-label="Theme and social links"
-  class="dock fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6"
+  class="dock fixed right-6 bottom-6 z-30 hidden flex-col items-end gap-2 dock:flex"
 >
-  <button
-    type="button"
-    class="group flex cursor-pointer items-center"
-    data-theme-toggle
-    aria-label="Switch to dark theme"
-  >
-    <span class={labelClass} aria-hidden="true">
-      <span class="dark:hidden">Dark</span>
-      <span class="hidden dark:inline">Light</span>
-    </span>
-    <Hexagon size="2.75rem" groupFill>
-      <Moon size={17} class="block dark:hidden" aria-hidden="true" />
-      <Sun size={17} class="hidden dark:block" aria-hidden="true" />
-    </Hexagon>
-  </button>
+  <ThemeToggle labelClass={labelClass} />
   <span class="flex w-11 justify-center" aria-hidden="true">
     <span class="h-10 w-px bg-border"></span>
   </span>
-  {
-    items.map((item) => (
-      <a
-        href={item.href}
-        class="group flex items-center"
-        aria-label={
-          item.external
-            ? `${item.label} (opens in a new tab)`
-            : `Download ${item.label} (PDF)`
-        }
-        {...(item.external
-          ? { target: "_blank", rel: "noreferrer" }
-          : { download: item.download })}
-      >
-        <span class={labelClass} aria-hidden="true">
-          {item.label}
-        </span>
-        <Hexagon size="2.75rem" groupFill>
-          <item.icon size={17} aria-hidden="true" />
-        </Hexagon>
-      </a>
-    ))
-  }
+  <SocialLinks labelClass={labelClass} labelFirst />
 </aside>
 
 <style>
-  .dock-label {
+  .dock :global(.dock-label) {
     max-width: 0;
     opacity: 0;
     margin-right: 0;
   }
 
-  .dock:hover .dock-label,
-  .dock:focus-within .dock-label {
-    max-width: 8rem;
-    opacity: 1;
-    margin-right: 0.75rem;
+  @media (width >= 82.5rem) {
+    .dock:hover :global(.dock-label),
+    .dock:focus-within :global(.dock-label) {
+      max-width: 8rem;
+      opacity: 1;
+      margin-right: 0.75rem;
+    }
   }
 </style>
-
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>(
-    "[data-theme-toggle]",
-  );
-  const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
-
-  const syncLabel = () => {
-    const next = root.classList.contains("dark") ? "light" : "dark";
-
-    toggle?.setAttribute("aria-label", `Switch to ${next} theme`);
-  };
-
-  const hasStoredTheme = () => {
-    try {
-      return localStorage.getItem("theme") !== null;
-    } catch {
-      return false;
-    }
-  };
-
-  syncLabel();
-
-  toggle?.addEventListener("click", () => {
-    const dark = root.classList.toggle("dark");
-
-    try {
-      localStorage.setItem("theme", dark ? "dark" : "light");
-    } catch {}
-
-    syncLabel();
-  });
-
-  system.addEventListener("change", (event) => {
-    if (hasStoredTheme()) {
-      return;
-    }
-
-    root.classList.toggle("dark", event.matches);
-    syncLabel();
-  });
-</script>

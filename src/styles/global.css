@@ -31,6 +31,10 @@
   --popover: #1b1b1b;
 }
 
+@theme {
+  --breakpoint-dock: 75rem;
+}
+
 @theme inline {
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --font-sans: var(--font-mono);

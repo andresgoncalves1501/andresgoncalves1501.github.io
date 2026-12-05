@@ -1,6 +1,7 @@
 ---
 import { person } from "../data/site";
 import StrawHat from "./icons/StrawHat.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const nav = [
   { label: "About", href: "#about" },
@@ -27,22 +28,25 @@ const nav = [
         {person.firstName}
       </span>
     </a>
-    <nav aria-label="Main" class="hidden md:block">
-      <ul class="flex items-center gap-6">
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="label-caps text-muted-foreground transition-colors hover:text-accent-strong"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <div class="flex items-center gap-6">
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-6">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="label-caps text-muted-foreground transition-colors hover:text-accent-strong"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <ThemeToggle class="dock:hidden" size="2.25rem" iconSize={15} />
+    </div>
   </div>
 </header>
 
