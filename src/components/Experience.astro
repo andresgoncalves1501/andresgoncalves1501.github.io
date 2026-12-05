@@ -17,12 +17,12 @@ const hasContent = (item: (typeof timeline)[number]) =>
   <SectionTitle id="experience-title">Experience &amp; Education</SectionTitle>
 
   <div
-    class="relative"
+    class="relative [--tl-hex:2rem] md:[--tl-hex:2.5rem]"
     data-timeline
     style={`--line-duration: ${timeline.length * STAGGER}ms`}
   >
     <span
-      class="tl-line absolute top-6 bottom-6 left-5 w-px bg-border"
+      class="tl-line absolute top-6 bottom-6 left-[calc(var(--tl-hex)/2)] w-px bg-border"
       aria-hidden="true"></span>
 
     <ol class="relative flex flex-col gap-6">
@@ -33,12 +33,16 @@ const hasContent = (item: (typeof timeline)[number]) =>
           const Icon = item.kind === "work" ? Briefcase : BookOpen;
           return (
             <li
-              class="grid grid-cols-[2.5rem_1fr] items-start gap-6 sm:gap-10"
+              class="grid grid-cols-[var(--tl-hex)_1fr] items-start gap-5 sm:gap-10"
               style={`--delay: ${index * STAGGER}ms`}
             >
               <span class="tl-marker mt-3 block">
-                <Hexagon>
-                  <Icon size={16} aria-hidden="true" />
+                <Hexagon size="var(--tl-hex)">
+                  <Icon
+                    size={16}
+                    class="size-3.5 md:size-4"
+                    aria-hidden="true"
+                  />
                 </Hexagon>
                 <span class="sr-only">
                   {item.kind === "work" ? "Work" : "Education"}
