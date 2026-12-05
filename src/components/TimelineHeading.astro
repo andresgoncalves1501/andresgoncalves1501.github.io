@@ -1,7 +1,6 @@
 ---
 import type { TimelineItem } from "../data/site";
 
-// Phrasing content only: this renders inside an <h3> (and often a <button>).
 interface Props {
   item: TimelineItem;
 }
@@ -13,8 +12,7 @@ const { item } = Astro.props;
   <span class="mt-2 block font-normal">
     <span class="text-lg text-accent-strong">{item.org}</span>
     <span class="text-accent-strong" aria-hidden="true">
-      {" "}
-      ·{" "}
+      {" "}·{" "}
     </span>
     <span class="sr-only">, </span>
     <span

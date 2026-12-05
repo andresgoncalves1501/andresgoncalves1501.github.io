@@ -107,7 +107,6 @@ const hasContent = (item: (typeof timeline)[number]) =>
 <script>
   const timeline = document.querySelector<HTMLElement>("[data-timeline]");
 
-  // Collapse/expand. Panels start open in the HTML so the content works without JS.
   document
     .querySelectorAll<HTMLButtonElement>("[data-tl-toggle]")
     .forEach((button) => {
@@ -128,8 +127,8 @@ const hasContent = (item: (typeof timeline)[number]) =>
       });
     });
 
-  // Entrance: line draws, markers pop, cards slide in.
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   if (!timeline || reduced || !("IntersectionObserver" in window)) {
     timeline?.classList.add("is-visible");
   } else {

@@ -79,6 +79,7 @@
   aspect-ratio: 41.5692 / 48;
   color: var(--primary);
 }
+
 .hex > svg.hex-shape {
   position: absolute;
   inset: 0;
@@ -86,6 +87,7 @@
   height: 100%;
   overflow: visible;
 }
+
 .hex-shape path {
   fill: var(--background);
   stroke: var(--primary);
@@ -93,15 +95,18 @@
   vector-effect: non-scaling-stroke;
   transition: fill 200ms ease-out;
 }
+
 .hex > :not(.hex-shape) {
   position: relative;
   transition: color 200ms ease-out;
 }
+
 .hex-fill .hex-shape path,
 .group:hover .hex-group-fill .hex-shape path,
 .group:focus-visible .hex-group-fill .hex-shape path {
   fill: var(--primary);
 }
+
 .hex-fill,
 .group:hover .hex-group-fill,
 .group:focus-visible .hex-group-fill {
@@ -120,6 +125,7 @@
   background: var(--primary);
   animation: caret-blink 1s step-end infinite;
 }
+
 @keyframes caret-blink {
   50% {
     opacity: 0;
@@ -130,23 +136,28 @@
 .js [data-timeline]:not(.is-visible) .tl-line {
   transform: scaleY(0);
 }
+
 .js [data-timeline]:not(.is-visible) .tl-marker {
   transform: scale(0);
   opacity: 0;
 }
+
 .js [data-timeline]:not(.is-visible) .tl-card {
   transform: translateX(24px);
   opacity: 0;
 }
+
 .js [data-timeline] .tl-line {
   transform-origin: top;
   transition: transform var(--line-duration, 1s) ease-out;
 }
+
 .js [data-timeline] .tl-marker {
   transition:
     transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay, 0ms),
     opacity 0.35s ease-out var(--delay, 0ms);
 }
+
 .js [data-timeline] .tl-card {
   transition:
     transform 0.5s ease-out calc(var(--delay, 0ms) + 120ms),
@@ -161,10 +172,12 @@
   grid-template-rows: 1fr;
   transition: grid-template-rows 300ms ease-out;
 }
+
 .tl-panel > * {
   overflow: hidden;
   min-height: 0;
 }
+
 .js .tl-panel:not(.is-open) {
   grid-template-rows: 0fr;
 }
@@ -176,6 +189,7 @@
     animation: none !important;
     transition: none !important;
   }
+
   html {
     scroll-behavior: auto;
   }

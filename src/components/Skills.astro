@@ -5,14 +5,12 @@ import SectionTitle from "./SectionTitle.astro";
 
 <section id="skills" class="py-12" aria-labelledby="skills-title">
   <SectionTitle id="skills-title">Skills</SectionTitle>
-
   <dl class="space-y-3 text-sm" data-skills>
     {
       skills.map(([label, values]) => (
         <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_1fr]">
           <dt class="font-bold">{label}</dt>
           <dd class="leading-6">
-            {/* Invisible copy reserves the full size; the typed copy sits on top. */}
             <span class="relative block">
               <span class="skill-full">{values.join(", ")}</span>
               <span
@@ -28,7 +26,6 @@ import SectionTitle from "./SectionTitle.astro";
 </section>
 
 <style>
-  /* Once armed, the real text stays in the layout (and for screen readers) but is not painted. */
   [data-skills].is-typing .skill-full {
     color: transparent;
   }
@@ -57,20 +54,24 @@ import SectionTitle from "./SectionTitle.astro";
 
     const typeRow = (index: number) => {
       const row = rows[index];
+
       if (!row) {
         caret.remove();
         list.classList.remove("is-typing");
         return;
       }
+
       const text = row.full.textContent ?? "";
       let shown = 0;
       const step = () => {
         shown = Math.min(text.length, shown + CHARS_PER_STEP);
         row.typed.textContent = text.slice(0, shown);
         row.typed.append(caret);
+
         if (shown < text.length) setTimeout(step, STEP);
         else setTimeout(() => typeRow(index + 1), ROW_PAUSE);
       };
+
       step();
     };
 
@@ -83,6 +84,7 @@ import SectionTitle from "./SectionTitle.astro";
       },
       { threshold: 0.2 },
     );
+
     observer.observe(list);
   }
 </script>
