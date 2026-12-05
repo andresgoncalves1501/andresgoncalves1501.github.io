@@ -1,0 +1,16 @@
+{
+  "plugins": [
+    "prettier-plugin-astro",
+    "@ianvs/prettier-plugin-sort-imports",
+    "prettier-plugin-tailwindcss"
+  ],
+  "overrides": [{ "files": "*.astro", "options": { "parser": "astro" } }],
+  "importOrder": [
+    "^astro(/.*)?$",
+    "<THIRD_PARTY_MODULES>",
+    "^\\.{1,2}/(?!.*\\.css$)",
+    "\\.css$"
+  ],
+  "importOrderTypeScriptVersion": "5.9.3",
+  "tailwindStylesheet": "./src/styles/global.css"
+}
