@@ -6,6 +6,7 @@ import SectionTitle from "./SectionTitle.astro";
 const fieldClass =
   "mt-2 block w-full rounded-sm border border-input bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary";
 const labelClass = "label-caps text-muted-foreground";
+const errorMessage = `— Something went wrong. Please try again, or reach me on <a class="underline" href="${links.linkedin}" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.`;
 ---
 
 <section id="contact" class="py-12" aria-labelledby="contact-title">
@@ -73,10 +74,13 @@ const labelClass = "label-caps text-muted-foreground";
         <Send size={14} aria-hidden="true" />
         Send
       </button>
-      <!-- prettier-ignore -->
-      <p class="text-sm text-accent-strong" role="alert" data-contact-error hidden>
-        — Something went wrong. Please try again, or reach me on <a class="underline" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.
-      </p>
+      <p
+        class="text-sm text-accent-strong"
+        role="alert"
+        data-contact-error
+        hidden
+        set:html={errorMessage}
+      />
     </div>
   </form>
   <p class="mt-8 text-sm text-accent-strong" role="status" data-contact-status>
