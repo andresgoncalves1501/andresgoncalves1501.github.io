@@ -14,7 +14,7 @@ export const links = {
 };
 
 export const profile =
-  "Developer with 6+ years of experience building React and TypeScript applications and Node.js backends, recently focused on AI-powered features, including an MCP server. Proactive and adaptable, quick to settle into new codebases and teams, and known for a strong work rate and reliable delivery. A collaborative team player with over a year of daily agentic development in Claude Code and Cursor.";
+  "Fullstack developer with 6+ years of experience building React and TypeScript applications and Node.js backends, recently focused on AI-powered features, including an MCP server. Proactive and adaptable, quick to settle into new codebases and teams, and known for a strong work rate and reliable delivery. A collaborative team player with over a year of daily agentic development in Claude Code and Cursor.";
 
 export const skills: [string, string[]][] = [
   ["Languages", ["TypeScript", "JavaScript", "HTML", "CSS"]],
@@ -70,7 +70,7 @@ export const timeline: TimelineItem[] = [
   {
     kind: "work",
     org: "Intellum",
-    role: "Frontend / Fullstack Engineer",
+    role: "Fullstack Engineer",
     dates: "Nov. 2023 — Nov. 2026",
     location: "Remote",
     open: true,
