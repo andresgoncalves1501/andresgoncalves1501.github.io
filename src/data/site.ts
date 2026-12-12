@@ -1,5 +1,3 @@
-// All site copy lives here so content edits never touch markup.
-
 export const person = {
   firstName: "André",
   lastName: "Gonçalves",

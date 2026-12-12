@@ -99,9 +99,16 @@ const errorMessage = `— Something went wrong. Please try again, or reach me on
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
+
     const submit = form.querySelector<HTMLButtonElement>("button[type=submit]");
-    if (submit) submit.disabled = true;
-    if (error) error.hidden = true;
+
+    if (submit) {
+      submit.disabled = true;
+    }
+
+    if (error) {
+      error.hidden = true;
+    }
 
     try {
       const response = await fetch(form.action, {
@@ -117,10 +124,17 @@ const errorMessage = `— Something went wrong. Please try again, or reach me on
 
       form.remove();
 
-      if (status) status.textContent = "— Thanks! Your message is on its way.";
+      if (status) {
+        status.textContent = "— Thanks! Your message is on its way.";
+      }
     } catch {
-      if (error) error.hidden = false;
-      if (submit) submit.disabled = false;
+      if (error) {
+        error.hidden = false;
+      }
+
+      if (submit) {
+        submit.disabled = false;
+      }
     }
   });
 </script>

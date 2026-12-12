@@ -15,7 +15,6 @@ const hasContent = (item: (typeof timeline)[number]) =>
 
 <section id="experience" class="py-12" aria-labelledby="experience-title">
   <SectionTitle id="experience-title">Experience &amp; Education</SectionTitle>
-
   <div
     class="relative [--tl-hex:2rem] md:[--tl-hex:2.5rem]"
     data-timeline
@@ -24,7 +23,6 @@ const hasContent = (item: (typeof timeline)[number]) =>
     <span
       class="tl-line absolute top-6 bottom-6 left-[calc(var(--tl-hex)/2)] w-px bg-border"
       aria-hidden="true"></span>
-
     <ol class="relative flex flex-col gap-6">
       {
         timeline.map((item, index) => {
@@ -48,7 +46,6 @@ const hasContent = (item: (typeof timeline)[number]) =>
                   {item.kind === "work" ? "Work" : "Education"}
                 </span>
               </span>
-
               <article class="tl-card rounded-md border border-border hover:border-primary">
                 <h3>
                   {expandable ? (
@@ -72,7 +69,6 @@ const hasContent = (item: (typeof timeline)[number]) =>
                     </span>
                   )}
                 </h3>
-
                 {expandable && (
                   <div
                     id={`${id}-panel`}
@@ -117,15 +113,23 @@ const hasContent = (item: (typeof timeline)[number]) =>
       const panel = document.getElementById(
         button.getAttribute("aria-controls") ?? "",
       );
-      if (!panel) return;
+
+      if (!panel) {
+        return;
+      }
+
       const sync = () => {
         const open = button.getAttribute("aria-expanded") === "true";
+
         panel.classList.toggle("is-open", open);
         panel.inert = !open;
       };
+
       sync();
+
       button.addEventListener("click", () => {
         const open = button.getAttribute("aria-expanded") === "true";
+
         button.setAttribute("aria-expanded", String(!open));
         sync();
       });

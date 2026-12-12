@@ -29,6 +29,7 @@ import SectionTitle from "./SectionTitle.astro";
   [data-skills].is-typing .skill-full {
     color: transparent;
   }
+
   [data-skills].is-typing .skill-typed {
     display: block;
   }
@@ -68,8 +69,11 @@ import SectionTitle from "./SectionTitle.astro";
         row.typed.textContent = text.slice(0, shown);
         row.typed.append(caret);
 
-        if (shown < text.length) setTimeout(step, STEP);
-        else setTimeout(() => typeRow(index + 1), ROW_PAUSE);
+        if (shown < text.length) {
+          setTimeout(step, STEP);
+        } else {
+          setTimeout(() => typeRow(index + 1), ROW_PAUSE);
+        }
       };
 
       step();

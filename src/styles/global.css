@@ -73,7 +73,6 @@
   }
 }
 
-/* ---------- Hexagon ---------- */
 .hex {
   position: relative;
   display: inline-grid;
@@ -117,7 +116,6 @@
   color: var(--primary-foreground);
 }
 
-/* ---------- Blinking caret ---------- */
 .caret,
 .caret-after::after {
   content: "";
@@ -136,7 +134,6 @@
   }
 }
 
-/* ---------- Timeline entrance (only once JS has armed it) ---------- */
 .js [data-timeline]:not(.is-visible) .tl-line {
   transform: scaleY(0);
 }
@@ -169,8 +166,6 @@
     border-color 200ms ease-out;
 }
 
-/* ---------- Collapsible card body ---------- */
-/* Without JS every panel stays open, so no content is ever unreachable. */
 .tl-panel {
   display: grid;
   grid-template-rows: 1fr;
