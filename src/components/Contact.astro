@@ -21,7 +21,7 @@ const errorMessage = `— Something went wrong. Please try again, or reach me on
       class="gap-3"
       size="2.25rem"
       iconSize={15}
-      labelClass="label-caps text-muted-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary"
+      labelClass="label-caps text-muted-foreground transition-colors group-hover:text-accent-strong group-focus-visible:text-accent-strong"
     />
   </div>
   <form
@@ -31,11 +31,7 @@ const errorMessage = `— Something went wrong. Please try again, or reach me on
     data-contact-form
   >
     <input type="hidden" name="access_key" value={contactForm.accessKey} />
-    <input
-      type="hidden"
-      name="from_name"
-      value="andresgoncalves1501.github.io"
-    />
+    <input type="hidden" name="from_name" value={Astro.site?.host} />
     <input
       type="checkbox"
       name="botcheck"

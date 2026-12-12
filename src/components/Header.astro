@@ -1,10 +1,11 @@
 ---
-import { person } from "../data/site";
+import { fullName, person } from "../data/site";
 import StrawHat from "./icons/StrawHat.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const nav = [
-  { label: "About", href: "#about" },
+  { label: "Profile", href: "#profile" },
+  { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
@@ -18,7 +19,7 @@ const nav = [
     <a
       href="#top"
       class="group flex items-center"
-      aria-label="André Gonçalves, back to top"
+      aria-label={`${fullName}, back to top`}
     >
       <StrawHat class="h-auto w-7" />
       <span

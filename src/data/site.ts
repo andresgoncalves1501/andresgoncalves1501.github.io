@@ -7,6 +7,8 @@ export const person = {
   role: "Fullstack Developer",
 };
 
+export const fullName = `${person.firstName} ${person.lastName}`;
+
 export const links = {
   github: "https://github.com/andresgoncalves1501",
   linkedin: "https://www.linkedin.com/in/andregoncalves1501/",
@@ -24,7 +26,7 @@ export const skills: [string, string[]][] = [
       "React",
       "Redux Toolkit",
       "TanStack Query",
-      "TailwindCSS",
+      "Tailwind CSS",
       "Storybook",
       "Socket.IO",
       "WCAG",
@@ -105,7 +107,7 @@ export const timeline: TimelineItem[] = [
     location: "Porto",
     bullets: [
       "Built and maintained the frontend of a security dashboard reporting client-side attacks (Magecart-style skimming, XSS, compromised third-party scripts).",
-      "Took part in the codebase modernisation: incremental JS → TS migration, TanStack Query replacing generic axios calls, Storybook integration.",
+      "Took part in the codebase modernization: incremental JS → TS migration, TanStack Query replacing generic axios calls, Storybook integration.",
       "Ran a spike on client- and server-side caching with TanStack Query and Cube.js that shipped to production, reducing repeated queries and page load times.",
       "Worked in an Agile team, taking turns as Scrum Master.",
     ],

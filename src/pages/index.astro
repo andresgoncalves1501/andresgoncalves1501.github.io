@@ -6,14 +6,15 @@ import Hero from "../components/Hero.astro";
 import Profile from "../components/Profile.astro";
 import Skills from "../components/Skills.astro";
 import SocialDock from "../components/SocialDock.astro";
+import { fullName, person } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 
 const year = new Date().getFullYear();
 ---
 
 <Layout
-  title="André Gonçalves — Fullstack Developer"
-  description="André Gonçalves, fullstack developer in Porto, Portugal. React, TypeScript, Node.js."
+  title={`${fullName} — ${person.role}`}
+  description={`${fullName}, ${person.role.toLowerCase()} in ${person.location}. React, TypeScript, Node.js.`}
 >
   <a
     href="#main"
@@ -31,7 +32,8 @@ const year = new Date().getFullYear();
   </main>
   <footer class="mx-auto max-w-250 px-5">
     <p class="border-t border-border py-8 text-xs text-muted-foreground">
-      © {year} André Gonçalves
+      © {year}
+      {fullName}
     </p>
   </footer>
   <SocialDock />
