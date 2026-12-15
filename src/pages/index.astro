@@ -9,7 +9,7 @@ import SocialDock from "../components/SocialDock.astro";
 import { fullName, person } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 
-const year = new Date().getFullYear();
+const copyright = `© ${new Date().getFullYear()} ${fullName}`;
 ---
 
 <Layout
@@ -32,8 +32,7 @@ const year = new Date().getFullYear();
   </main>
   <footer class="mx-auto max-w-250 px-5">
     <p class="border-t border-border py-8 text-xs text-muted-foreground">
-      © {year}
-      {fullName}
+      {copyright}
     </p>
   </footer>
   <SocialDock />
